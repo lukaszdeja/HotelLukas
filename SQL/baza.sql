@@ -190,6 +190,37 @@ $$;
 CREATE TRIGGER trg_blokada_nadplaty BEFORE INSERT OR UPDATE ON platnosc 
 FOR EACH ROW EXECUTE FUNCTION blokuj_nadplate();
 
+-- funkcja + wyzwalacz kopiujace rzeczywista aktualna cene pokoju z bazy danych przy dodaniu pokoju do rezerwacji
+
+CREATE OR REPLACE FUNCTION rzeczywista_cena_pokoju() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    SELECT t.cena_za_noc INTO NEW.cena_za_noc FROM pokoj p JOIN typ_pokoju t
+    ON p.id_typu = t.id_typu WHERE p.id_pokoju = NEW.id_pokoju;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_cena_pokoju BEFORE INSERT ON rezerwacja_pokoj 
+FOR EACH ROW EXECUTE FUNCTION rzeczywista_cena_pokoju();
+
+-- funkcja + wyzwalacz blokujace anulowanie pobytu ktory juz sie rozpoczal
+
+CREATE OR REPLACE FUNCTION blokuj_anulowanie_pobytu() RETURNS TRIGGER LANGUAGE plpgsql AS $$
+DECLARE
+    poczatek date;
+BEGIN
+    SELECT MIN(data_od) INTO poczatek FROM rezerwacja_pokoj WHERE id_rezerwacji = OLD.id_rezerwacji;
+    IF poczatek <= CURRENT_DATE THEN
+        RAISE EXCEPTION 'Nie można anulować rezerwacji pobytu %, ponieważ rozpoczął się %', OLD.id_rezerwacji, poczatek
+        USING HINT = 'Można anulować tylko te pobyty, które się jeszcze nie rozpoczęły';
+    END IF;
+    RETURN OLD;
+END;
+$$;
+
+CREATE TRIGGER trg_blokada_anlowania BEFORE DELETE ON rezerwacja
+FOR EACH ROW EXECUTE FUNCTION blokuj_anulowanie_pobytu();
+
 -- widoki
 
 -- widok dla goscia - pokoje wolne w dniu dzisiejszym wykorzystuje funkcje wolne pokoje, ktora z kolei pozwala na wyszukanie wolnych pokojow w dowolnych terminach
