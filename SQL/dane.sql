@@ -4,8 +4,8 @@ INSERT INTO pracownik (imie, nazwisko, login, haslo_hash, rola) VALUES
 
 INSERT INTO gosc (imie, nazwisko, email, numer_telefonu, haslo_hash) VALUES
   ('Lukasz', 'Deja', 'ldeja@gmail.com', '123456789', 'haslomualan'),
-  ('Janusz', 'Korwin-Mikke', 'jkm@gmail.com', '987654321', 'jkmkrol'),
-  ('Grzegorz', 'Braun', 'gbraun@gmail.com', '555666777', 'test');
+  ('Jan', 'Nowak', 'jnowak@gmail.com', '987654321', 'janek'),
+  ('Piotr', 'Kowalski', 'pkowalski@gmail.com', '555666777', 'test');
 
 INSERT INTO typ_pokoju (nazwa, cena_za_noc, liczba_osob) VALUES ('jednoosobowy', 200, 1), ('dwuosobowy', 350, 2);
 
