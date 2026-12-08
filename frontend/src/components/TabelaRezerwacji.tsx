@@ -1,9 +1,9 @@
-import type { Rezerwacja } from ""../types/rezerwacja";
+import type { Rezerwacja } from "../types/rezerwacja";
 
-type Props = { rezerwacja: Rezerwacje[] };
+type Props = { rezerwacja: Rezerwacja[] };
 
 //komponent - tabela z rezerwacjami
-export default function TabelaRezerwacji({ rezerwacje } : Props) {
+export function TabelaRezerwacji({ rezerwacje } : Props) {
     if (rezerwacje.length === 0) {
         return <p>Brak rezerwacji</p>
     }
@@ -12,7 +12,7 @@ export default function TabelaRezerwacji({ rezerwacje } : Props) {
         <table>
             <thead>
                 <tr>    
-                    <th>Numer</tr>
+                    <th>Numer</th>
                     <th>Gość</th>
                     <th>Koszt</th>
                     <th>Wpłacono</th>
@@ -21,7 +21,7 @@ export default function TabelaRezerwacji({ rezerwacje } : Props) {
                 </tr>
             </thead>
             <tbody>
-                { rezerwacje.map(r) => (
+                { rezerwacje.map((r) => (
                     <tr key = {r.id_rezerwacji}>
                         <td>{r.id_rezerwacji}</td>
                         <td>{r.imie} {r.nazwisko}</td>
@@ -30,7 +30,7 @@ export default function TabelaRezerwacji({ rezerwacje } : Props) {
                         <td>{r.do_zaplaty} zł</td>
                         <td>{r.status} </td>
                     </tr>
-                )}
+                ))}
             </tbody>
         </table>
     );

@@ -1,9 +1,9 @@
 import { zapytanie } from "./klient";
-import { Wplata } from "../types/platnosc";
+import type { Wplata } from "../types/platnosc";
 
 export function zaksiegujWplate(wplata: Wplata) {
     return zapytanie<{id_platnosci : number}>("/platnosci", {
         method: "POST",
-        body: JSON.stringify(wplata);
-    })
+        body: JSON.stringify(wplata)
+    });
 }

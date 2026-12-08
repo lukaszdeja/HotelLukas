@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { zaksiegujWplate } from "../api/platnosci";
+import { zaksiegujWplate } from "../api/platnosc";
 import { BladApi } from "../api/klient";
 import type { Rezerwacja } from "../types/rezerwacja";
 import type { RodzajWplaty } from "../types/platnosc";
@@ -11,7 +11,7 @@ type Props = {
 };
 
 //komponent formularza wpłaty
-export function FormularzWplaty({ rezerwacje, onZaksiegowano} : Props) {
+export function FormularzWplaty({ rezerwacje, poZaksiegowaniu} : Props) {
     //pola formularza przechowujemy jako stan
     const [idRezerwacji, setIdRezerwacji] = useState("");
     const [kwota, setKwota] = useState("");

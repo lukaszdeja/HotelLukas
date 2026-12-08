@@ -4,7 +4,7 @@ import { dbPool } from "./database";
 import { pokojeRouter } from "./routes/pokojeRoutes"; 
 import { rezerwacjeRouter } from "./routes/rezerwacjeRoutes"; 
 import { raportyRouter } from "./routes/raportyRoutes";
-import { platnosciRouter } from "./routes/platnosciRouter";
+import { platnosciRouter } from "./routes/platnosciRoutes";
 
 const app = express();
 //umozliwiamy frontendowi odczytanie odpowiedzi z serwera na innym porcie 

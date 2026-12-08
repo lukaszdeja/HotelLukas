@@ -1,4 +1,4 @@
-const URL = "/api"
+const API_URL = "/api"
 
 //nasza wlasna klasa bledu do bledow przychodzacych z api
 export class BladApi extends Error {
@@ -15,7 +15,7 @@ export class BladApi extends Error {
 
 //generyczna funkcja obsługująca zapytania na wszystkie endpointy w backendzie
 export async function zapytanie<T>(sciezka: string, opcje: RequestInit = {}) : Promise<T> {
-    const odpowiedz = await fetch(`${URL}${sciezka}`, {
+    const odpowiedz = await fetch(`${API_URL}${sciezka}`, {
         //spreadujemy opcje - do ewentualnego ciala requesta
         ...opcje,
         headers: { "Content-type": "application/json", ...opcje.headers}

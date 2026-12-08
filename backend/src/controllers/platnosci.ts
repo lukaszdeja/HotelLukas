@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import { dbPool } from "../database.ts";
 
 //funkcja ksiegujaca wplate - POST /api/platnosci
@@ -6,7 +6,7 @@ export async function ksiegujWplate(req: Request, res: Response) {
     const { id_rezerwacji, kwota, rodzaj } = req.body;
 
     //walidacja danych z żądania
-    if (!Number.isInteger(id_rezerwacji) || Number.isNan(Number(kwota))) {
+    if (!Number.isInteger(id_rezerwacji) || Number.isNaN(Number(kwota))) {
         return res.status(400).json({ blad: "id_rezerwacji musi być liczbą całkowitą a kwota musi być liczbą" });
     }
 
