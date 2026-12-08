@@ -6,7 +6,7 @@ export async function wolnePokoje(req: Request, res: Response) {
     const { od: data_od, do: data_do, liczba_osob } = req.query;
 
     if (typeof data_od !== "string" || typeof data_do !== "string") {
-        return res.status(400).json({ blad: "Podaj daty w formacie RRRR-MM-DD " });
+        return res.status(400).json({ blad: "Podaj daty w formacie RRRR-MM-DD" });
     }
     //wyciagamy z bazy wolne pokoje korzystajac z funkcji
     const { rows } = await dbPool.query("SELECT * FROM wolne_pokoje($1, $2, p_liczba_osob => $3)", [

@@ -4,6 +4,7 @@ import { dbPool } from "./database";
 import { pokojeRouter } from "./routes/pokojeRoutes"; 
 import { rezerwacjeRouter } from "./routes/rezerwacjeRoutes"; 
 import { raportyRouter } from "./routes/raportyRoutes";
+import { platnosciRouter } from "./routes/platnosciRouter";
 
 const app = express();
 //umozliwiamy frontendowi odczytanie odpowiedzi z serwera na innym porcie 
@@ -11,9 +12,10 @@ app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json())
 
 //podpinamy routery pod odpowiednie endpointy aplikacji
-app.use('/api/pokoje', pokojeRouter);
-app.use('/api/rezerwacje', rezerwacjeRouter);
-app.use('/api/raporty', raportyRouter);
+app.use("/api/pokoje", pokojeRouter);
+app.use("/api/rezerwacje", rezerwacjeRouter);
+app.use("/api/raporty", raportyRouter);
+app.use("/api/platnosci", platnosciRouter);
 
 //obslugujemy bledy z bazy danych oraz inne bledy
 const obslugaBledow: ErrorRequestHandler = (e, _req, res, next) => {
