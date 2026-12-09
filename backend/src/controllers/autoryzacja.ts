@@ -42,7 +42,7 @@ export async function logowanieGoscia(req: Request, res: Response) {
         return res.status(401).json({ blad: "Nieprawidłowy email lub hasło"});
     }
 
-    res.json({ token: przypiszToken(rows[0].id_goscia, "gosc")}, rola: "gosc");
+    res.json({ token: przypiszToken(rows[0].id_goscia, "gosc"), rola: "gosc"});
 }
 
 //funkcja do zalogowania pracownika
