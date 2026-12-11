@@ -5,7 +5,7 @@ import { FormularzWplaty } from "../components/FormularzWplaty";
 import { TabelaRezerwacji } from "../components/TabelaRezerwacji";
 
 //strona dla recepcjonistów
-export function RecepcjaStrona() {
+export function StronaRecepcji() {
     //rezerwacje i bledy jako stan strony
     const [rezerwacje, setRezerwacje] = useState<Rezerwacja[]>([]);
     const [blad, setBlad] = useState("");

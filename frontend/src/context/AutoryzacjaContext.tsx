@@ -39,7 +39,7 @@ export function AutoryzacjaProvider({ children } : { children: ReactNode }) {
             setUzytkownik(null);
         };
         window.addEventListener(ZDARZENIE_WYLOGOWANIA, poWylogowaniu);
-        return () => window.removeEventListenr(ZDARZENIE_WYLOGOWANIA, poWylogowaniu);
+        return () => window.removeEventListener(ZDARZENIE_WYLOGOWANIA, poWylogowaniu);
     }, []);
 
     //komponent udostepnia kontekst dzieciom

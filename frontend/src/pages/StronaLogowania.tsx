@@ -5,7 +5,7 @@ import { BladApi } from "../api/klient";
 import { useAutoryzacja } from "../context/AutoryzacjaContext";
 
 //komponent strony logowania dla gosci i pracownikow
-export function LogowanieStrona() {
+export function StronaLogowania() {
     //hook z kontekstu
     const { zaloguj } = useAutoryzacja();
     const przekieruj = useNavigate();
@@ -23,25 +23,27 @@ export function LogowanieStrona() {
             const dane = pracownik ? await logowaniePracownik(kluczLogowania, haslo) : await logowanieGosc(kluczLogowania, haslo);
             zaloguj(dane);
             //przekierowanie na strone startową po zapisie tokenu
-            nawiguj("/"); 
+            przekieruj("/"); 
         } catch (err) {
             setBlad(err instanceof BladApi ? err.message : "Błąd serwera");
         }
     }
 
     return (
-        <form onSubmit={loguj} className="formularz">
-            <h2>Logowanie</h2>
-            <label>
-                <input type="checkbox" checked={pracownik} onChange={(e) => setPracownik(e.target.checked)} />
-                {" "}Jestem pracownikiem hotelu
-            </label>
-            <input placeholder={pracownik ? "Login" : "E-mail"}
-                value={identyfikator} onChange={(e) => setIdentyfikator(e.target.value)} required />
-            <input type="password" placeholder="Hasło"
-                value={haslo} onChange={(e) => setHaslo(e.target.value)} required />
-            <button type="submit">Zaloguj</button>
-            {blad && <p className="blad">{blad}</p>}
-        </form>
+        <div className="formularzSrodek">
+            <form onSubmit={loguj} className="formularzLogowania">
+                <h2>Logowanie</h2>
+                <input placeholder={pracownik ? "Login" : "E-mail"}
+                    value={kluczLogowania} onChange={(e) => setKluczLogowania(e.target.value)} required />
+                <input type="password" placeholder="Hasło"
+                    value={haslo} onChange={(e) => setHaslo(e.target.value)} required />
+                <label className="przelacz">
+                    <input type="checkbox" checked={pracownik} onChange={(e) => setPracownik(e.target.checked)} />
+                    Jestem pracownikiem hotelu
+                </label>
+                <button type="submit">Zaloguj</button>
+                {blad && <p className="blad">{blad}</p>}
+            </form>
+        </div>
     );
 }

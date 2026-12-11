@@ -1,14 +1,20 @@
-import { Navigate, Route, Routes } from "react-router";
+import { Route, Routes } from "react-router";
 import { Uklad } from "./components/Uklad";
-import { RecepcjaStrona } from "./pages/RecepcjaStrona";
+import { StronaRecepcji } from "./pages/StronaRecepcji";
+import { ChronionaTrasa } from "./components/ChronionaTrasa";
+import { StronaStartowa } from "./pages/StronaStartowa";
+import { StronaLogowania } from "./pages/StronaLogowania";
 
 export default function App() {
     return (
-      <Routes>
-          <Route element={<Uklad />}>
-              <Route path="/" element={<Navigate to="/recepcja" replace />} />
-              <Route path="/recepcja" element={<RecepcjaStrona />} />
-          </Route>
-      </Routes>
+        <Routes>
+            <Route element={<Uklad />}>
+                <Route path="/" element={<StronaStartowa />} />
+                <Route path="/logowanie" element={<StronaLogowania />} />
+                <Route element={<ChronionaTrasa role={["recepcjonista", "administrator"]}/>}>
+                    <Route path="/recepcja" element={<StronaRecepcji />} />
+                </Route>
+            </Route>
+        </Routes>
     );
 }

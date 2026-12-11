@@ -31,6 +31,7 @@ body {
 .tresc { 
     padding: 24px; 
     max-width: 1000px; 
+    margin: 0 auto;
 }
 
 .formularz { 
@@ -68,4 +69,75 @@ th {
 .sukces { 
     color: #1b6e2a; 
     width: 100%; 
+}
+
+.konto { 
+    margin-left: auto; 
+    display: flex; 
+    gap: 12px; 
+    align-items: center; 
+}
+
+.formularzSrodek {
+    display: flex;
+    justify-content: center;
+    padding-top: 60px;
+}
+
+.formularzLogowania {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 340px;
+}
+
+.formularzLogowania h2 {
+    margin: 0 0 8px;
+    text-align: center;
+    color: #1f3a5f;
+}
+
+.formularzLogowania input:not([type="checkbox"]) {
+    padding: 10px 4px;
+    font-size: 1rem;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    background: transparent;
+    transition: border-color 0.2s;
+}
+
+.formularzLogowania input:not([type="checkbox"]):focus {
+    outline: none;
+    border-bottom-color: #1f3a5f;
+}
+
+.przelacz {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #555;
+    cursor: pointer;
+}
+
+.formularzLogowania button {
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: #1f3a5f;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.formularzLogowania button:hover {
+    background: #2b5a94;
+}
+
+.formularzLogowania .blad {
+    margin: 0;
+    text-align: center;
 }
