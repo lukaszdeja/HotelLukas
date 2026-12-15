@@ -155,13 +155,13 @@ END; $$;
 -- funkcja obslugujaca widok wolnych pokojow - dzieki parametrom mozna wyszukiwac wolne pokoje na konkretny dzien a nie tylko na dzisiaj
 
 CREATE OR REPLACE FUNCTION wolne_pokoje(p_od date, p_do date, p_id_typu integer DEFAULT NULL, p_liczba_osob integer DEFAULT NULL)
-RETURNS TABLE (numer varchar, typ varchar, liczba_osob smallint, cena_za_noc numeric) LANGUAGE plpgsql STABLE AS $$
+RETURNS TABLE (id_pokoju integer, numer varchar, typ varchar, liczba_osob smallint, cena_za_noc numeric) LANGUAGE plpgsql STABLE AS $$
 BEGIN
     IF p_do <= p_od THEN
         RAISE EXCEPTION 'Data wymeldowania (%) musi być późniejsza niż data zameldowania (%)', p_do, p_od
             USING HINT = 'Podaj daty tak żeby długość pobytu wynosiła co najmniej jedną noc';
     END IF;
-    RETURN QUERY SELECT p.numer, t.nazwa, t.liczba_osob, t.cena_za_noc FROM pokoj p JOIN typ_pokoju t ON t.id_typu = p.id_typu
+    RETURN QUERY SELECT p.id_pokoju, p.numer, t.nazwa, t.liczba_osob, t.cena_za_noc FROM pokoj p JOIN typ_pokoju t ON t.id_typu = p.id_typu
     WHERE (p_id_typu IS NULL OR t.id_typu = p_id_typu) AND (p_liczba_osob IS NULL OR t.liczba_osob >= p_liczba_osob)
     AND NOT EXISTS (SELECT 1 FROM rezerwacja_pokoj rp WHERE rp.id_pokoju = p.id_pokoju AND daterange(rp.data_od, rp.data_do) && daterange(p_od, p_do))
     ORDER BY p.numer;

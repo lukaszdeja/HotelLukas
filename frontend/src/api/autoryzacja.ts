@@ -17,3 +17,20 @@ export function logowaniePracownik(email: string, haslo: string) {
         body: JSON.stringify({login, haslo})
     });
 }
+
+//typ - dane rejestracji konta goscia
+export type DaneRejestracji = {
+    imie: string;
+    nazwisko: string;
+    email: string;
+    numerTelefonu: string;
+    haslo: string;
+};
+
+//POST - rejestracja goscia
+export function zarejestruj(dane: DaneRejestracji) {
+    return zapytanie<Uzytkownik>("/autoryzacja/rejestracja", {
+        method: "POST",
+        body: JSON.stringify(dane)
+    });
+}
