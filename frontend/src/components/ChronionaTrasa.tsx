@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from "react";
+import { Navigate, Outlet } from "react-router";
 import { useAutoryzacja } from "../context/AutoryzacjaContext";
 import type { Rola } from "../types/rola";
 

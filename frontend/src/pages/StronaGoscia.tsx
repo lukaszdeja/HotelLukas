@@ -63,7 +63,7 @@ export function StronaGoscia() {
     }
 
     const noce = szukanyTermin ? liczbaNocy(szukanyTermin.od, szukanyTermin.doDnia) : 0;
-    const obliczonyKoszt = (pokoje ?? []).filter((p) => wybranePokoje.includes(p.id_pokoju)).reduce(\
+    const obliczonyKoszt = (pokoje ?? []).filter((p) => wybranePokoje.includes(p.id_pokoju)).reduce(
         (suma, p) => suma + Number(p.cena_za_noc) * noce, 0
     );
 
@@ -97,8 +97,8 @@ export function StronaGoscia() {
                             {pokoje.map((p) => (
                                 <tr key={p.id_pokoju}>
                                     <td>
-                                        <input type="checkbox" checked={wybrane.includes(p.id_pokoju)}
-                                            onChange={() => przelaczPokoj(p.id_pokoju)} />
+                                        <input type="checkbox" checked={wybranePokoje.includes(p.id_pokoju)}
+                                            onChange={() => kliknijPokoj(p.id_pokoju)} />
                                     </td>
                                     <td>{p.numer}</td>
                                     <td>{p.typ}</td>
@@ -109,10 +109,10 @@ export function StronaGoscia() {
                         </tbody>
                     </table>
                     <p>
-                        Wybrane pokoje: {wybrane.length}, noce: {noce}, obliczony koszt:{" "}
-                        <strong>{szacowanyKoszt.toFixed(2)}zł</strong>
+                        Wybrane pokoje: {wybranePokoje.length}, noce: {noce}, obliczony koszt:{" "}
+                        <strong>{obliczonyKoszt.toFixed(2)}zł</strong>
                     </p>
-                    <button onClick={rezerwuj} disabled={wybrane.length === 0}>Zarezerwuj</button>
+                    <button onClick={rezerwuj} disabled={wybranePokoje.length === 0}>Zarezerwuj</button>
                 </>
             )}
         </>

@@ -9,7 +9,7 @@ export function StronaMojeRezerwacje() {
 
     useEffect(() => {
         wczytajMojeRezerwacje().then(setRezerwacje).catch(
-            () => setBlad("Nie udało się wczytać rezerwacji.");
+            () => setBlad("Nie udało się wczytać rezerwacji.")
         )
     }, []);
 

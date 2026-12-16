@@ -11,7 +11,7 @@ export async function ksiegujWplate(req: Request, res: Response) {
     }
 
     //na razie id na sztywno 1, później będzie brane z tokenu po dodaniu logowania
-    const idPracownika = 1;
+    const idPracownika = res.locals.uzytkownik.id;
     //dodanie płatności - docelowo wykorzystywana do tego bedzie funkcja z bazy zaksieguj_wplate
     //jednak na potrzeby mikrozadania zwyczajny insert z parametrami
     const { rows } = await dbPool.query(`INSERT INTO platnosc (id_rezerwacji, id_pracownika, kwota, rodzaj)

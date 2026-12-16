@@ -14,7 +14,7 @@ export async function zarezerwuj(req: Request, res: Response) {
     //id z tokenu
     const idGoscia = res.locals.uzytkownik.id;
     //walidacja typow
-    if (typeof data_od !== "string" || typeof data_do !== "string" || Array.isArray(pokoje) || pokoje.length === 0) {
+    if (typeof data_od !== "string" || typeof data_do !== "string" || !Array.isArray(pokoje) || pokoje.length === 0) {
         return res.status(400).json({ blad: "Podaj termin pobytu i wybierz przynajmniej jeden pokój "});
     }
     //walidacja terminow
@@ -36,7 +36,7 @@ export async function zarezerwuj(req: Request, res: Response) {
         const idRezerwacji = rows[0].id_rezerwacji;
 
         //pokoje tej rezerwacji - tabela rezerwacja_pokoj
-        for (const idPokoju of unikalnePokoje) {
+        for (const idPokoju of pokojeBezPowtorzen) {
             await klient.query(`INSERT INTO rezerwacja_pokoj (id_rezerwacji, id_pokoju,
             data_od, data_do) VALUES ($1, $2, $3, $4)`, [
                 idRezerwacji, idPokoju, data_od, data_do
@@ -45,7 +45,7 @@ export async function zarezerwuj(req: Request, res: Response) {
         //koszt zwracamy dla goscia
         const koszt = await klient.query("SELECT koszt_rezerwacji($1) AS koszt", [idRezerwacji]);
         await klient.query("COMMIT");
-        res.status(201).json({ id_rezerwacji: idRezerwacji, cena: koszt.rows[0].koszt });
+        res.status(201).json({ id_rezerwacji: idRezerwacji, koszt: koszt.rows[0].koszt });
     } catch (e) {
         //w przypadku jakiegokolwiek bledu lub wyjatku cofamy transakcje do początku
         await klient.query("ROLLBACK");
@@ -60,8 +60,8 @@ export async function zarezerwuj(req: Request, res: Response) {
 export async function mojeRezerwacje(req: Request, res: Response) {
     //id z tokenu
     const idGoscia = res.locals.uzytkownik.id;
-    const { rows } = await dbPool.query(`SELECT w.id_rezerwacji, p.pokoje p.data_od, p.data_do, w.koszt, w.placono, w.do_zaplaty, w.status
-        FROM widok_rezerwacje_platnosci w LEFT JOIN (SELECT rp.id_rezerwacji, string_agg(pk.numer, ', ' ORDER BY pk.numer) AS pokoje
+    const { rows } = await dbPool.query(`SELECT w.id_rezerwacji, p.pokoje, p.data_od, p.data_do, w.koszt, w.wplacono, w.do_zaplaty, w.status
+        FROM widok_rezerwacje_platnosci w LEFT JOIN (SELECT rp.id_rezerwacji, string_agg(pk.numer, ', ' ORDER BY pk.numer) AS pokoje,
             MIN(rp.data_od) AS data_od, MAX(rp.data_do) AS data_do FROM rezerwacja_pokoj rp JOIN
             pokoj pk ON rp.id_pokoju = pk.id_pokoju GROUP BY rp.id_rezerwacji
         ) p ON w.id_rezerwacji = p.id_rezerwacji WHERE w.id_goscia = $1 ORDER BY p.data_od DESC    

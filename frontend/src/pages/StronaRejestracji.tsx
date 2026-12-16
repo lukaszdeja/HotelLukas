@@ -1,15 +1,15 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
-import { zarejestruj, DaneRejestracji } from "../api/autoryzacja";
+import { zarejestruj, type DaneRejestracji } from "../api/autoryzacja";
 import { BladApi } from "../api/klient";
 import { useAutoryzacja } from "../context/AutoryzacjaContext";
 
 //komponent strony rejestracji
 export function StronaRejestracji() {
-    const { autoryzuj } = useAutoryzacja();
+    const { zaloguj } = useAutoryzacja();
     const przekieruj = useNavigate();
     const [dane, setDane] = useState<DaneRejestracji>({
-        imie: "", nazwisko: "", email: "", numerTelefonu: "", haslo: ""
+        imie: "", nazwisko: "", email: "", numer_telefonu: "", haslo: ""
     });
 
     const [blad, setBlad] = useState("");
@@ -23,7 +23,7 @@ export function StronaRejestracji() {
         e.preventDefault();
         try {
             //logujemy po rejestracji
-            autoryzuj(await zarejestruj(dane));
+            zaloguj(await zarejestruj(dane));
             przekieruj("/");
         } catch (err) {
             setBlad(err instanceof BladApi ? err.message : "Błąd połączenia z serwerem");
@@ -37,7 +37,7 @@ export function StronaRejestracji() {
                 <input name="imie" placeholder="Imię" value={dane.imie} onChange={nadpiszStan} required />
                 <input name="nazwisko" placeholder="Nazwisko" value={dane.nazwisko} onChange={nadpiszStan} required />
                 <input name="email" type="email" placeholder="Adres email" value={dane.email} onChange={nadpiszStan} required />
-                <input name="numerTelefonu" type="tel" placeholder="Numer telefonu" value={dane.numerTelefonu} onChange={nadpiszStan} required />
+                <input name="numer_telefonu" type="tel" placeholder="Numer telefonu" value={dane.numerTelefonu} onChange={nadpiszStan} required />
                 <input name="haslo" type="password" minLength={8} placeholder="Hasło (co najmniej 8 znaków)" value={dane.haslo} onChange={nadpiszStan} required />
                 <button type="submit">Zarejestruj</button>
                 {blad && <p className="blad">{blad}</p>}

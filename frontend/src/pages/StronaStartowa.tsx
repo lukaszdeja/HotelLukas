@@ -11,5 +11,9 @@ export function StronaStartowa() {
     if (uzytkownik.rola !== "gosc") { 
         return <Navigate to="/recepcja" replace />; 
     }
-    return <p>Panel gościa nie skończony</p>;
+
+    if (uzytkownik.rola === "gosc") {
+        return <Navigate to="/pokoje" replace />
+    }
+    
 }

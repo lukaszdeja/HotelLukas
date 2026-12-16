@@ -21,6 +21,12 @@ export function Uklad() {
                 <h1>HotelLukas</h1>
                 <nav>
                     { czyPracownik && <NavLink to="/recepcja">Recepcja</NavLink> }
+                    {uzytkownik?.rola === "gosc" && (
+                        <>
+                            <NavLink to="/pokoje">Zarezerwuj pobyt</NavLink>
+                            <NavLink to="/moje-rezerwacje">Moje rezerwacje</NavLink>
+                        </>
+                    )}
                 </nav>
                 <div className="konto">
                     { uzytkownik ? (
@@ -29,7 +35,10 @@ export function Uklad() {
                             <button onClick={wylogowanie}>Wyloguj</button>
                         </>
                     ) : (
-                        <NavLink to="/logowanie">Zaloguj się</NavLink>
+                        <>
+                            <NavLink to="/logowanie">Zaloguj się</NavLink>
+                            <NavLink to="/rejestracja">Utwórz konto</NavLink>
+                        </>
                     )}
                 </div>
             </header>

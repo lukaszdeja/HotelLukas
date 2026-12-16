@@ -25,6 +25,7 @@ export function StronaLogowania() {
             //przekierowanie na strone startową po zapisie tokenu
             przekieruj("/"); 
         } catch (err) {
+            console.error(err);
             setBlad(err instanceof BladApi ? err.message : "Błąd serwera");
         }
     }

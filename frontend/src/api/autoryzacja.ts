@@ -11,8 +11,8 @@ export function logowanieGosc(email: string, haslo: string) {
 }
 
 //logowanie pracownika
-export function logowaniePracownik(email: string, haslo: string) {
-    return zapytanie<Uzytkownik>("/autoryzacja/logowanie-pracownik", {
+export function logowaniePracownik(login: string, haslo: string) {
+    return zapytanie<Uzytkownik>("/autoryzacja/logowanie-pracownika", {
         method: "POST",
         body: JSON.stringify({login, haslo})
     });
@@ -23,7 +23,7 @@ export type DaneRejestracji = {
     imie: string;
     nazwisko: string;
     email: string;
-    numerTelefonu: string;
+    numer_telefonu: string;
     haslo: string;
 };
 

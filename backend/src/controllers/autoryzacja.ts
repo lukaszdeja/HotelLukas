@@ -24,8 +24,9 @@ export async function rejestracja(req: Request, res: Response) {
     //dodajemy użytkownika (goscia) do bazy
     //baza sprawdza unikanlnosc emaila oraz poprawnosc emaila i numeru telefonu
     const { rows } = await dbPool.query(`INSERT INTO gosc (imie, nazwisko, email, numer_telefonu,
-    haslo_hash) VALUES ($1, $2, $3, $4, $5) RETURNING id_goscia    
-    )`, [imie, nazwisko, email, numer_telefonu, hasloHash]);
+    haslo_hash) VALUES ($1, $2, $3, $4, $5) RETURNING id_goscia`, 
+        [imie, nazwisko, email, numer_telefonu, hasloHash]
+    );
     
     const id_goscia = rows[0].id_goscia;
     res.status(201).json({ token: przypiszToken(id_goscia, "gosc"), rola: "gosc"});
@@ -56,5 +57,5 @@ export async function logowaniePracownika(req: Request, res: Response) {
         return res.status(401).json({ blad: "Nieprawidłowy email lub hasło"});
     }
     const { id_pracownika, rola } = rows[0];
-    res.json({ token: przypiszToken(id_pracownika, rola)}, rola);
+    res.json({ token: przypiszToken(id_pracownika, rola), rola });
 }

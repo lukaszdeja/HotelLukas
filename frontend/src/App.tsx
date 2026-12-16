@@ -4,6 +4,9 @@ import { StronaRecepcji } from "./pages/StronaRecepcji";
 import { ChronionaTrasa } from "./components/ChronionaTrasa";
 import { StronaStartowa } from "./pages/StronaStartowa";
 import { StronaLogowania } from "./pages/StronaLogowania";
+import { StronaRejestracji } from "./pages/StronaRejestracji";
+import { StronaGoscia } from "./pages/StronaGoscia";
+import { StronaMojeRezerwacje } from "./pages/StronaMojeRezerwacje";
 
 export default function App() {
     return (
@@ -11,6 +14,12 @@ export default function App() {
             <Route element={<Uklad />}>
                 <Route path="/" element={<StronaStartowa />} />
                 <Route path="/logowanie" element={<StronaLogowania />} />
+                <Route path="/rejestracja" element={<StronaRejestracji />} />
+
+                <Route element={<ChronionaTrasa role={["gosc"]} />}>
+                    <Route path="/pokoje" element={<StronaGoscia />} />
+                    <Route path="/moje-rezerwacje" element={<StronaMojeRezerwacje />} />
+                </Route>
                 <Route element={<ChronionaTrasa role={["recepcjonista", "administrator"]}/>}>
                     <Route path="/recepcja" element={<StronaRecepcji />} />
                 </Route>
