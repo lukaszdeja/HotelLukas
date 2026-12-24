@@ -70,7 +70,7 @@ export function StronaTypowPokoi() {
             setKomunikat({ tekst: "Usunięto typ pokoju", blad: false });
             wczytaj();
         } catch (err) {
-            pokazBlad(err);
+            wyswietlBlad(err);
         }
     }
 

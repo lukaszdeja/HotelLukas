@@ -7,5 +7,5 @@ export const pokojeRouter = Router();
 pokojeRouter.get("/wolne", wolnePokoje);
 pokojeRouter.get("/", wymagaRoli("administrator"), listaPokoi);
 pokojeRouter.post("/", wymagaRoli("administrator"), utworzPokoj);
-pokojeRouter.put("/:id", wymagaRoli("administrator", edytujPokoj));
-pokojeRouter.delete("/:id", wymagaRoli("administrator", usunPokoj));
+pokojeRouter.put("/:id", wymagaRoli("administrator"), edytujPokoj);
+pokojeRouter.delete("/:id", wymagaRoli("administrator"), usunPokoj);
