@@ -1,6 +1,6 @@
 INSERT INTO pracownik (imie, nazwisko, login, haslo_hash, rola) VALUES
-  ('Marcin', 'Lopato', 'mlopato', 'losoweHaslo', 'recepcjonista'),
-  ('Andrzej', 'Ogorzalek', 'aogo', 'haslo', 'administrator');
+  ('Marcin', 'Lopato', 'mlopato', '$2b$10$lmfvGpfdS6dUYnYVObZw2u7144jb.LV2Yo.I3d2U6jFT/BqdnirZm', 'recepcjonista'),
+  ('Andrzej', 'Ogorzalek', 'aogo', '$2b$10$lmfvGpfdS6dUYnYVObZw2u7144jb.LV2Yo.I3d2U6jFT/BqdnirZm', 'administrator');
 
 INSERT INTO gosc (imie, nazwisko, email, numer_telefonu, haslo_hash) VALUES
   ('Lukasz', 'Deja', 'ldeja@gmail.com', '123456789', 'haslomualan'),

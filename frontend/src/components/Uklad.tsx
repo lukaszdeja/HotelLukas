@@ -27,6 +27,11 @@ export function Uklad() {
                             <NavLink to="/moje-rezerwacje">Moje rezerwacje</NavLink>
                         </>
                     )}
+                    {uzytkownik?.rola === "administrator" && (
+                        <>
+                            <NavLink to="/admin/raporty">Raporty</NavLink>
+                        </>
+                    )}
                 </nav>
                 <div className="konto">
                     { uzytkownik ? (
