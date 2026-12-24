@@ -30,6 +30,7 @@ export function Uklad() {
                     {uzytkownik?.rola === "administrator" && (
                         <>
                             <NavLink to="/admin/raporty">Raporty</NavLink>
+                            <NavLink to="/admin/typy-pokoi">Typy pokoi i cennik</NavLink>
                         </>
                     )}
                 </nav>

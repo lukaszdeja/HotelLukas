@@ -210,3 +210,67 @@ th {
     background: #fff;
     color: #1f3a5f;
 }
+
+input:not([type="checkbox"]), select {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+}
+input:not([type="checkbox"]):focus, select:focus {
+    outline: none;
+    border-color: #1f3a5f;
+    box-shadow: 0 0 0 2px rgba(31, 58, 95, 0.15);
+}
+
+.tresc button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    background: #1f3a5f;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+.tresc button:hover { 
+    background: #2b5a94; 
+}
+.tresc button:disabled { 
+    background: #aab4c3; 
+    cursor: not-allowed; 
+}
+
+table { 
+    border-collapse: collapse; 
+    background: #fff; 
+    border-radius: 8px; 
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); 
+}
+th, td { 
+    border: none; 
+    border-bottom: 1px solid #eee; 
+    padding: 10px 14px; 
+    text-align: left; 
+}
+th { 
+    background: #e9eef5; 
+    color: #1f3a5f; 
+}
+tbody tr:hover { 
+    background: #f5f8fc; 
+}
+
+td button { 
+    padding: 5px 12px; 
+    font-size: 0.85rem; 
+    margin-right: 4px; 
+}
+td button:last-child { 
+    background: #b00020; 
+}
+td button:last-child:hover { 
+    background: #d32f2f; 
+}

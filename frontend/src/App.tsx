@@ -8,6 +8,7 @@ import { StronaRejestracji } from "./pages/StronaRejestracji";
 import { StronaGoscia } from "./pages/StronaGoscia";
 import { StronaMojeRezerwacje } from "./pages/StronaMojeRezerwacje";
 import { StronaRaportow } from "./pages/StronaRaportow";
+import { StronaTypowPokoi } from "./pages/StronaTypowPokoi";
 
 export default function App() {
     return (
@@ -26,6 +27,7 @@ export default function App() {
                 </Route>
                 <Route element={<ChronionaTrasa role={["administrator"]} />}>
                     <Route path="/admin/raporty" element={<StronaRaportow />} />
+                    <Route path="/admin/typy-pokoi" element={<StronaTypowPokoi />} />
                 </Route>
             </Route>
         </Routes>
