@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { dbPool } from "../database.ts";
+import { dbPool } from "../database";
 
 export async function wolnePokoje(req: Request, res: Response) {
     //parametry szukania z parametrow GET

@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { dbPool } from "../database.ts";
+import { dbPool } from "../database";
 
 //funkcja ksiegujaca wplate - POST /api/platnosci
 export async function ksiegujWplate(req: Request, res: Response) {
