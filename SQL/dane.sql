@@ -21,7 +21,9 @@ INSERT INTO platnosc (id_rezerwacji, id_pracownika, kwota, data_wplaty, rodzaj) 
   (1, 1, 350, '2026-10-01', 'zaliczka'), (1, 1, 700, '2026-10-08', 'doplata'),
   (2, 1, 200, '2026-10-12', 'zaliczka'), (3, 1, 500, '2026-10-18', 'zaliczka');
 
-INSERT INTO usluga (nazwa, cena) VALUES ('sauna', 50), ('basen', 30), ('kręgielnia', 80);
+INSERT INTO usluga (nazwa, cena, pojemnosc, otwarcie, zamkniecie) VALUES 
+('sauna', 50, 8, '12:00', '21:00'), ('basen', 30, 20, '9:00', '21:00'), 
+('kręgielnia', 80, 6, '15:00', '22:00');
 
 INSERT INTO rezerwacja (id_goscia, data_utworzenia) VALUES (2, '2026-08-05'), (3, '2026-09-12');
 
@@ -29,3 +31,7 @@ INSERT INTO rezerwacja_pokoj VALUES (5, 3, '2026-08-20', '2026-08-25', 350), (6,
 
 INSERT INTO platnosc (id_rezerwacji, id_pracownika, kwota, data_wplaty, rodzaj) VALUES (5, 1,  500, '2026-08-05', 'zaliczka'),
   (5, 1, 1250, '2026-08-20', 'doplata'), (6, 1,  400, '2026-09-12', 'zaliczka');
+
+INSERT INTO rezerwacja (id_goscia, data_utworzenia) VALUES (1, '2026-12-20'), (2, '2026-12-21');
+INSERT INTO rezerwacja_pokoj (id_rezerwacji, id_pokoju, data_od, data_do, cena_za_noc) VALUES
+  (7, 1, '2027-01-10', '2027-01-13', 200), (8, 3, '2027-01-10', '2027-01-12', 350);
