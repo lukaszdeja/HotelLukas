@@ -33,7 +33,7 @@ export async function edytujPracownika(req: Request, res: Response) {
 
     //blokujemy zamiane roli administratora poniewaz w takiej sytuacji moglby zostac system
     //bez admina
-    if (id = res.locals.uzytkownik.id && rola !== "administrator") {
+    if (id == res.locals.uzytkownik.id && rola !== "administrator") {
         return res.status(400).json({ blad: "Nie możesz odebrać sobie roli administratora" });
     }
     

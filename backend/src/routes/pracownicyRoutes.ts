@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { listaPracownikow, utworzPracownika, edytujPracownika, usunPracownika} from "../constrollers/pracownicy";
+import { listaPracownikow, utworzPracownika, edytujPracownika, usunPracownika} from "../controllers/pracownicy";
 import { wymagaRoli } from "../middleware/autoryzacja";
 
 export const pracownicyRouter = Router();

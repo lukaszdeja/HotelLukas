@@ -9,7 +9,7 @@ export function StronaPokoi() {
     //stan aplikacji - zaczytane typy, pokoje, formularz, aktualnie edytowany pokoj, komunikaty
     const [pokoje, setPokoje] = useState<Pokoj[]>([]);
     const [typy, setTypy] = useState<TypPokoju[]>([]);
-    const [formularz, setFormularz] = useState<TypPokojuDane>({
+    const [formularz, setFormularz] = useState<PokojDane>({
         numer: "", id_typu: 0
     });
     const [edytowanyPokoj, setEdytowanyPokoj] = useState<number | null>(null);
@@ -107,6 +107,7 @@ export function StronaPokoi() {
                     <tr>
                         <th>Numer</th>
                         <th>Typ pokoju</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>

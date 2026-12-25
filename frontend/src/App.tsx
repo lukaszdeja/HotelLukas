@@ -10,6 +10,7 @@ import { StronaMojeRezerwacje } from "./pages/StronaMojeRezerwacje";
 import { StronaRaportow } from "./pages/StronaRaportow";
 import { StronaTypowPokoi } from "./pages/StronaTypowPokoi";
 import { StronaPokoi } from "./pages/StronaPokoi";
+import { StronaPracownikow } from "./pages/StronaPracownikow";
 
 export default function App() {
     return (
@@ -30,6 +31,7 @@ export default function App() {
                     <Route path="/admin/raporty" element={<StronaRaportow />} />
                     <Route path="/admin/typy-pokoi" element={<StronaTypowPokoi />} />
                     <Route path="/admin/pokoje" element={<StronaPokoi />} />
+                    <Route path="/admin/pracownicy" element={<StronaPracownikow />} />
                 </Route>
             </Route>
         </Routes>
