@@ -34,8 +34,8 @@ export async function edytujTyp(req: Request, res: Response) {
 //usuwanie typu pokoju
 export async function usunTyp(req: Request, res: Response) {
     //baza chroni przed usunieciem typu dla ktorego istnieja pokoje (klucz obcy restrict)
-    const { rows } = await dbPool.query(`DELETE FROM typ_pokoju WHERE id_typu = $1`, [Number(req.params.id)]);
-    if (rows === 0) {
+    const { rowCount } = await dbPool.query(`DELETE FROM typ_pokoju WHERE id_typu = $1`, [Number(req.params.id)]);
+    if (rowCount === 0) {
         return res.status(404).json({ blad: "Nie ma takiego typu pokoju" });
     }
     res.status(204).end();

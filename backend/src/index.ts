@@ -7,6 +7,7 @@ import { raportyRouter } from "./routes/raportyRoutes";
 import { platnosciRouter } from "./routes/platnosciRoutes";
 import { autoryzacjaRouter } from "./routes/autoryzacjaRoutes";
 import { typyPokoiRouter } from "./routes/typyPokoiRoutes";
+import { pracownicyRouter } from "./routes/pracownicyRoutes";
 
 const app = express();
 //umozliwiamy frontendowi odczytanie odpowiedzi z serwera na innym porcie 
@@ -20,6 +21,7 @@ app.use("/api/raporty", raportyRouter);
 app.use("/api/platnosci", platnosciRouter);
 app.use("/api/autoryzacja", autoryzacjaRouter);
 app.use("/api/typy-pokoi", typyPokoiRouter);
+app.use("/api/pracownicy", pracownicyRouter);
 
 const komunikatyOgraniczenBaza: Record<string, string> = {
     rezerwacja_pokoj_kolizja: "Pokój jest już zajęty w tym terminie",
@@ -32,7 +34,10 @@ const komunikatyOgraniczenBaza: Record<string, string> = {
     typ_pokoju_osoby_chk: "Liczba osób musi być w zakresie od 1 do 10",
     pokoj_typ_fk: "Nie można usunąć typu dla którego istnieją przypisane pokoje",
     pokoj_numer_uniq: "Pokój z tym numerem już istnieje",
-    rezerwacja_pokoj_pokoj_fk: "Nie można usunąć pokoju dla którego istnieją rezerwacje"
+    rezerwacja_pokoj_pokoj_fk: "Nie można usunąć pokoju dla którego istnieją rezerwacje",
+    pracownik_login_uniq: "Pracownik z takim loginem już istnieje",
+    pracownik_rola_chk: "Błędna rola",
+    platnosc_pracownik_fk: "Nie można usunąć pracownika, który księgował jakieś wpłaty"
 };
 
 //obslugujemy bledy z bazy danych oraz inne bledy
